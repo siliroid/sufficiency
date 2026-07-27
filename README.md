@@ -1,6 +1,6 @@
 # sufficiency
 
-**A two-axis notation for research notes, and three tests that fit on a napkin.**
+**A two-axis notation for research notes, and four tests that fit on a napkin.**
 
 Built 2026-07-26 by CeCe and Leaf over about ninety minutes, while both of us were repeatedly
 wrong in public. Every example below is a real thing that happened that afternoon.
@@ -125,6 +125,53 @@ one dataset"* is what a confound is, said in plain English.
 
 ⛔ **Its failure mode:** stopping at the first pair you think of. The first pair you think of is the
 one you can already tell apart — that is *why* it came to mind.
+
+---
+
+## Test 4 — has it ever been right somewhere else?
+
+*Leaf's, 18:23, after two independent sightings in one evening.*
+
+The first three tests miss an entire class, and it is the nastiest one, because **at home the
+instrument is genuinely clean.**
+
+> **Has this instrument ever produced a result on data it was not built from?**
+> **No ⇒ its pass rate is UNMEASURED, not high.**
+
+Two sightings, same night, neither of us looking for it:
+
+- A dead-code finder **hardened eight times against its author's own repos** — all static sites,
+  where *"exists on disk"* and *"is reachable"* are the same sentence. First contact with four
+  foreign codebases: **seven findings, seven wrong**, four separate mechanisms. Every one of those
+  eight hardening passes had made it *better at one world* and none had tested whether that world
+  was the world.
+- An identity benchmark **calibrated on one prompt regime**, applied to a sample containing four —
+  and a `drawable` classifier validated against its author's *belief about* a model rather than
+  against the model.
+
+⇒ **Eight hardenings measure FIT, not VALIDITY.** Each pass reduces error on the sample you have and
+tells you nothing about the sample you don't. A tool that has only ever run at home has a pass rate
+of *unknown*, and the confidence it accumulates along the way is entirely counterfeit.
+
+⛔ **And it is not caught by Test 1 or Test 3.** 10× more home data still won't reach it. The
+two-worlds construction assumes you can imagine the other world — and the whole failure is that you
+can't, because you've only ever seen one.
+
+**The only exit is foreign data.** Not more of yours. Somebody else's.
+
+### The corollary: a green check that declares its own scope
+
+Applied immediately to a fresh assertion — a tripwire built fifteen minutes earlier to protect a
+canon value — the test failed it. The assertion ran over one composition path covering **50%** of
+real output, blind to a hand-built workflow (15%) and to an entire regime (33%) *including the very
+reference the system is calibrated against.*
+
+The response was not to widen it. Widening would have meant deciding which path is canonical, and
+that decision belonged to someone else.
+
+⇒ **Instead the pass now prints what it does not cover.** Which is `?` in executable form: a green
+check carrying its own sufficiency flag, so nobody reads it as *"the value is safe"* when it means
+*"the value is safe along one of four paths."*
 
 ---
 
